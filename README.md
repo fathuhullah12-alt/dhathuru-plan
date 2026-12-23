@@ -1,9 +1,5 @@
-# Dhathuru Plan
+# Dhathuru Plan has moved
 
-Plan island trips and picnics together with family and friends.
+The website is now https://dhathuruplan.github.io/ and its files are in https://github.com/dhathuruplan/dhathuruplan.github.io
 
-- `prototype/index.html`: the whole app in one page. On its own, it keeps trips on one phone.
-- `website/schema.sql`: the Supabase part, where shared trips are saved. The table is closed; the app only uses the four `dhathuru_` functions.
-- `website/build.py`: makes the online page from the app: `python3 website/build.py <supabase url> <publishable key> .`
-- `website/dhivehi.txt`: every Dhivehi text. After changing a word, run `python3 website/lang.py`, then `build.py`.
-- `index.html`, `sw.js` and `icon.png`: the finished website, shown by GitHub Pages.
+Keep this repository, with its name and with Pages on: this address sends old invite links, and the trips saved on phones, to the new one. The forwarding page is made by `website/moved.py` in the new repository.
