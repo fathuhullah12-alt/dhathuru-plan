@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywt0kwfbZCsV2hXey7tQDREcIRFtgyOrFfskbySFwa8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://jqzwjzdfpelqotuobedv.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="Plan island trips and picnics together with family and friends."><meta property="og:title" content="Dhathuru Plan"><meta property="og:description" content="Plan island trips and picnics together with family and friends."><meta name="theme-color" content="#f2f3f8"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-koLSlgLlRJEz7oInaPDHODguntdXTyeI9ssFP9wMWAE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://jqzwjzdfpelqotuobedv.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="Plan island trips and picnics together with family and friends."><meta property="og:title" content="Dhathuru Plan"><meta property="og:description" content="Plan island trips and picnics together with family and friends."><meta name="theme-color" content="#f2f3f8"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dhathuru Plan</title>
 
@@ -603,7 +603,10 @@ const fitForm=()=>{const g=$('dlg'),f=document.activeElement,on=touch&&g.open&&t
 $('dlg').addEventListener('focusin',fitForm);$('dlg').addEventListener('focusout',()=>setTimeout(fitForm,300));$('dlg').addEventListener('close',()=>$('dlg').classList.remove('kb'));
 const resized=()=>{if(innerWidth!==fullW){fullW=innerWidth;fullH=innerHeight}else fullH=Math.max(fullH,innerHeight);fitForm()};
 addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
-$('dlg').addEventListener('click',e=>{if(e.target!==$('dlg'))return;const q=$('dlg').getBoundingClientRect();if(e.clientY<q.top||e.clientX<q.left||e.clientX>q.right||e.clientY>q.bottom)$('dlg').close()});
+// A tap on the dark part closes the card. The tap must start there: tapping a field moves the card for the keyboard, so the same tap can end outside it. While typing, the first tap only puts the keyboard away.
+const outside=e=>{const q=$('dlg').getBoundingClientRect();return e.target===$('dlg')&&(e.clientY<q.top||e.clientX<q.left||e.clientX>q.right||e.clientY>q.bottom)};let dark=false;
+document.addEventListener('pointerdown',e=>{dark=outside(e)&&!$('dlg').classList.contains('kb')},true);
+$('dlg').addEventListener('click',e=>{if(dark&&outside(e))$('dlg').close();dark=false});
 document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.type!=='file'){(t.id.startsWith('f-')?R.d:S.draft)[t.id]=t.value;save()}});
 document.addEventListener('change',e=>{const w=/^por-([ky])$/.exec(e.target.id);if(w){S.por={...S.por,[w[1]]:+e.target.value};delete S.draft[e.target.id];return draw()}
  if(e.target.id!=='photo'||!e.target.files[0])return;const u=URL.createObjectURL(e.target.files[0]),m=new Image();
