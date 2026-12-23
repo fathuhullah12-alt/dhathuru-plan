@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T7DuzxoldG5J9acq9+1lmXeOzXExeYQZAwTgXBx+KbY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://jqzwjzdfpelqotuobedv.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="Plan island trips and picnics together with family and friends."><meta property="og:title" content="Dhathuru Plan"><meta property="og:description" content="Plan island trips and picnics together with family and friends."><meta name="theme-color" content="#f2f3f8"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywt0kwfbZCsV2hXey7tQDREcIRFtgyOrFfskbySFwa8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://jqzwjzdfpelqotuobedv.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="Plan island trips and picnics together with family and friends."><meta property="og:title" content="Dhathuru Plan"><meta property="og:description" content="Plan island trips and picnics together with family and friends."><meta name="theme-color" content="#f2f3f8"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dhathuru Plan</title>
 
@@ -187,8 +187,8 @@ const local=n=>{if(n.nodeType===3){const v=tx(n.data);if(v!==n.data)n.data=v;ret
  for(const c of n.childNodes)local(c)};
 /* A known item typed in Dhivehi is kept under its English name, so both languages count it as the same item */
 const IT=Object.keys(DV),ITEM=new Map(IT.slice(IT.indexOf('Shopping'),IT.indexOf('the island')).reverse().map(k=>[DV[k],k])),un=v=>ITEM.get(v)||v;
-const FONTS=[['noto','Noto','ނޯޓޯ'],['faseyha','MV Faseyha','އެމްވީ ފަސޭހަ'],['muraka','Muraka','މުރަކަ'],['sangu','Sangu Suruhee','ސަންގު ސުރުޚީ'],['bolhu','Bolhu','ބޮޅު'],['hawwa','Hawwa','ހައްވާ']];
-let font='noto';try{const f=localStorage.getItem('dhathuru-font');if(FONTS.some(x=>x[0]===f))font=f}catch{}
+const FONTS=[['faseyha','MV Faseyha','އެމްވީ ފަސޭހަ'],['noto','Noto','ނޯޓޯ'],['muraka','Muraka','މުރަކަ'],['sangu','Sangu Suruhee','ސަންގު ސުރުޚީ'],['bolhu','Bolhu','ބޮޅު'],['hawwa','Hawwa','ހައްވާ']];
+let font='faseyha';try{const f=localStorage.getItem('dhathuru-font');if(FONTS.some(x=>x[0]===f))font=f}catch{}
 const setLang=()=>{const h=document.documentElement;h.dataset.font=font;h.lang=lang;h.dir=lang==='dv'?'rtl':'ltr'};
 new MutationObserver(l=>{if(lang==='dv')for(const m of l)for(const n of m.addedNodes)if(n.isConnected)local(n)}).observe(document.body,{childList:true,subtree:true});setLang();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
