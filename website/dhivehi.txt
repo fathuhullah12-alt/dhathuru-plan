@@ -426,6 +426,8 @@ Fishing = މަސްބޭނުން
 Swimming and snorkelling = މޫދަށް އެރުމާއި ސްނޯކެލިން
 Picnic lunch = ޕިކްނިކް ކެއުން
 
+Font = ފޮންޓު
+Dhivehi font = ދިވެހި ފޮންޓު
 # Texts with a changing part. {1}, {2} are the parts, in the English order.
 ~ (\d+) days to go = {1} ދުވަސް ބާކީ
 ~ (\d+) days? = {1} ދުވަސް
