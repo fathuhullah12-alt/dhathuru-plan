@@ -1,5 +1,5 @@
 // Keeps a copy of the page so it opens without internet, such as on an island. Newer pages win when there is a connection.
-const C='dhathuru-e761186fc0';
+const C='dhathuru-05f1cac59e';
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','icon.png'])))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dhathuru-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
